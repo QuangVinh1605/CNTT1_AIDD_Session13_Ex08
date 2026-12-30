@@ -1,0 +1,44 @@
+=== Commit 1 (RED): Test trượt trước khi sửa server/index.js ===
+$ npm test
+...
+  ✖ detects partial conflict on subsequent weeks when booking weekly after an existing single booking (5.058191ms)
+...
+ℹ tests 28
+ℹ suites 3
+ℹ pass 27
+ℹ fail 1
+
+✖ failing tests:
+
+test at tests/booking.api.test.js:218:3
+✖ detects partial conflict on subsequent weeks when booking weekly after an existing single booking (5.058191ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  201 !== 409
+
+[master 8512e24] test: add failing test for weekly recurring conflict
+ 1 file changed, 51 insertions(+)
+
+=== Commit 2 (GREEN): Sửa candidateDate trong server/index.js và chạy lại test ===
+$ npm test && npm run build
+...
+ℹ tests 28
+ℹ suites 3
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.643302
+
+✓ built in 504ms
+[master 8199231] fix: check each candidateDate for conflicts in weekly bookings
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+=== Chạy lại node scripts/find-overlaps.js sau khi sửa ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)

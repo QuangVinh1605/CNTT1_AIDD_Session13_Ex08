@@ -1,0 +1,31 @@
+=== 1. Tái hiện đúng 2 bước trong docs/incident.md trên server/data.db ===
+Buoc 1 - Minh dat le 29/03/2027 09:00-10:00: { status: 201, body: { ok: true } }
+Buoc 2 - Ha dat lap tu 22/03/2027 (3 tuan) 09:00-10:00: {
+  status: 201,
+  body: {
+    ok: true,
+    createdCount: 3,
+    seriesId: '4b73c7e0-ac89-47af-8ab8-6b7503c56072',
+    dates: [ '2027-03-22', '2027-03-29', '2027-04-05' ]
+  }
+}
+
+=== 2. Chạy node scripts/find-overlaps.js ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
+
+=== 3. Thử đổi thứ tự (đặt lịch lặp trước, lịch lẻ sau) ===
+Buoc 1 (dao) - Ha dat lap tu 22/03/2027 (3 tuan): {
+  status: 201,
+  body: {
+    ok: true,
+    createdCount: 3,
+    seriesId: '95aa098b-f578-4335-9943-487c0c413d70',
+    dates: [ '2027-03-22', '2027-03-29', '2027-04-05' ]
+  }
+}
+Buoc 2 (dao) - Minh dat le 29/03/2027: { status: 409, body: { error: 'Phòng đã có người đặt trong giờ này' } }
